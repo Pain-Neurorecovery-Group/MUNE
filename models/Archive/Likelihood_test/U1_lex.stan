@@ -1,4 +1,5 @@
 functions{   
+  
   real lppoibin( int k, int n, array[] int elements , vector pp ) {
     // Calculates the log probability of one specific combination of MU firing and not firing
     // k is number of successes, 

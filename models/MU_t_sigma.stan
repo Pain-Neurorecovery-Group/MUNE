@@ -120,4 +120,3 @@ model {
   for (i in 1:N){
   target += poi_binomial_lpmf(Y[i]| to_vector(pp[i,]));}
 }
-

@@ -6,17 +6,17 @@ S = seq(10,50, length.out = nStim)
 
 # Parameters
 
-# mu = 30
-mu =c(17,35)
-# mu_sigma =3
-mu_sigma = c(0.5, 4)
-mu_params = expand.grid(mu =mu, mu_sigma = mu_sigma)
+mu = 30
+#mu =c(17,35)
+mu_sigma =3
+#mu_sigma = c(0.5, 4)
+#mu_params = expand.grid(mu =mu, mu_sigma = mu_sigma)
 t_sigma_mu =0.3
 # t_sigma_mu = c(-0.5,1.2)
 # t_sigma_sigma = c(0.5,1.2)
 t_sigma_sigma = 0.2
 # t_sigma_params = expand.grid(t_sigma_mu = t_sigma_mu, t_sigma_sigma =t_sigma_sigma)
-N = 50
+N = 5
 # N = c(10,30,100)
 m_amp_log = -2
 # m_amp_log = c(-2,-0.5)
@@ -32,9 +32,9 @@ t_sigma = exp(rnorm(N, t_sigma_mu, t_sigma_sigma))
 amp = exp(rnorm(N, m_amp_log, sd_amp_log))
 noise = rnorm(nStim, noise_mean, noise_sd) 
 
-params = crossing(mu_params, unit = seq_len(N)) %>% group_by(mu,mu_sigma) %>% mutate(t_mu = sort(rnorm(N, mu, mu_sigma))) %>% 
-  mutate(t_sigma = t_sigma[unit], amp = amp[unit]) %>% ungroup() %>% crossing(Stim = S) %>% mutate(pp = pnorm((Stim-t_mu)/t_sigma)) %>%
-  mutate(fire = rbinom(n(),1,pp)) %>% mutate(con = amp * fire) %>% mutate(E_amp = pp*amp)
+#params = crossing(mu_params, unit = seq_len(N)) %>% group_by(mu,mu_sigma) %>% mutate(t_mu = sort(rnorm(N, mu, mu_sigma))) %>% 
+  #mutate(t_sigma = t_sigma[unit], amp = amp[unit]) %>% ungroup() %>% crossing(Stim = S) %>% mutate(pp = pnorm((Stim-t_mu)/t_sigma)) %>%
+  #mutate(fire = rbinom(n(),1,pp)) %>% mutate(con = amp * fire) %>% mutate(E_amp = pp*amp)
 
 #params = crossing(t_sigma_params, unit = seq_len(N)) %>% group_by(t_sigma_mu,t_sigma_sigma) %>% mutate(t_sigma = exp(rnorm(N, t_sigma_mu, t_sigma_sigma))) %>% 
   #mutate(t_mu = t_mu[unit], amp = amp[unit]) %>% ungroup() %>% crossing(Stim = S) %>% mutate(pp = pnorm((Stim-t_mu)/t_sigma)) %>%
